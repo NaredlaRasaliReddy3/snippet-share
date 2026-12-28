@@ -5,6 +5,9 @@ const {
   getSnippetById,
   updateSnippet,
   deleteSnippet,
+  getVersions,
+  getVersion,
+  restoreVersion,
 } = require("../controllers/snippetController");
 const authMiddleware = require("../middleware/authMiddleware");
 
@@ -17,5 +20,9 @@ router.get("/", getMySnippets);
 router.get("/:id", getSnippetById);
 router.put("/:id", updateSnippet);
 router.delete("/:id", deleteSnippet);
+
+router.get("/:id/versions", getVersions);
+router.get("/:id/versions/:versionNumber", getVersion);
+router.post("/:id/versions/:versionNumber/restore", restoreVersion);
 
 module.exports = router;
