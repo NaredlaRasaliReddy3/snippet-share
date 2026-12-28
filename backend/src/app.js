@@ -3,6 +3,7 @@ const cors = require("cors");
 const pool = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const snippetRoutes = require("./routes/snippetRoutes");
+const shareRoutes = require("./routes/shareRoutes");
 
 const app = express();
 
@@ -19,4 +20,5 @@ app.get("/api/health", async (req, res) => {
 });
 app.use("/api/auth", authRoutes);
 app.use("/api/snippets", snippetRoutes);
+app.use("/api/share", shareRoutes);
 module.exports = app;

@@ -45,3 +45,83 @@ exports.getMySnippets = async (req, res) => {
     res.status(500).json({ message: "Server error", error: err.message });
   }
 };
+exports.getSnippetById = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT id, title, content, language, is_public, share_id, created_at, updated_at FROM snippets WHERE id = ? AND user_id = ?",
+      [req.params.id, req.user.id]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Snippet not found" });
+    }
+    res.json({ snippet: rows[0] });
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+exports.updateSnippet = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM snippets WHERE id = ? AND user_id = ?",
+      [req.params.id, req.user.id]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Snippet not found" });
+    }
+
+    const old = rows[0];
+    const title = req.body.title !== undefined ? req.body.title : old.title;
+    const content = req.body.content !== undefined ? req.body.content : old.content;
+    const language = req.body.language !== undefined ? req.body.language : old.language;
+    const isPublic = req.body.is_public !== undefined ? (req.body.is_public ? 1 : 0) : old.is_public;
+
+    if (!title || !content) {
+      return res.status(400).json({ message: "Title and content cannot be empty" });
+    }
+    if (title.length > 150) {
+      return res.status(400).json({ message: "Title must be 150 characters or less" });
+    }
+
+    await pool.query(
+      "UPDATE snippets SET title = ?, content = ?, language = ?, is_public = ? WHERE id = ? AND user_id = ?",
+      [title, content, language, isPublic, req.params.id, req.user.id]
+    );
+
+    res.json({ message: "Snippet updated" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+exports.deleteSnippet = async (req, res) => {
+  try {
+    const [result] = await pool.query(
+      "DELETE FROM snippets WHERE id = ? AND user_id = ?",
+      [req.params.id, req.user.id]
+    );
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: "Snippet not found" });
+    }
+    res.json({ message: "Snippet deleted" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+exports.getSharedSnippet = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT s.title, s.content, s.language, s.created_at, u.name AS author
+       FROM snippets s JOIN users u ON u.id = s.user_id
+       WHERE s.share_id = ? AND s.is_public = 1`,
+      [req.params.shareId]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Snippet not found or not public" });
+    }
+    res.json({ snippet: rows[0] });
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
