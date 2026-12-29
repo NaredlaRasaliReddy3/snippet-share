@@ -6,6 +6,15 @@ import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 
+function Placeholder({ title }) {
+  return (
+    <div className="page-pad">
+      <h1>{title}</h1>
+      <p className="muted">Coming in the next step.</p>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -22,6 +31,23 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/snippets/new"
+          element={
+            <ProtectedRoute>
+              <Placeholder title="New Snippet" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/snippets/:id"
+          element={
+            <ProtectedRoute>
+              <Placeholder title="Snippet" />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/s/:shareId" element={<Placeholder title="Shared Snippet" />} />
       </Routes>
     </>
   );

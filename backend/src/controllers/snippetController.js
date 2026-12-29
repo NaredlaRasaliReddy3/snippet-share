@@ -58,7 +58,7 @@ exports.createSnippet = async (req, res) => {
 exports.getMySnippets = async (req, res) => {
   try {
     const [rows] = await pool.query(
-      "SELECT id, title, language, is_public, share_id, expires_at, created_at, updated_at FROM snippets WHERE user_id = ? ORDER BY created_at DESC",
+      "SELECT id, title, language, is_public, share_id, expires_at, LEFT(content, 160) AS preview, created_at, updated_at FROM snippets WHERE user_id = ? ORDER BY created_at DESC",
       [req.user.id]
     );
     res.json({ count: rows.length, snippets: rows });
