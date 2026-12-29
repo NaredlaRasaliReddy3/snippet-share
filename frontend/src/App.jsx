@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import SnippetEditor from "./pages/SnippetEditor.jsx";
 
 function Placeholder({ title }) {
   return (
@@ -35,7 +36,7 @@ export default function App() {
           path="/snippets/new"
           element={
             <ProtectedRoute>
-              <Placeholder title="New Snippet" />
+              <SnippetEditor />
             </ProtectedRoute>
           }
         />
@@ -43,7 +44,7 @@ export default function App() {
           path="/snippets/:id"
           element={
             <ProtectedRoute>
-              <Placeholder title="Snippet" />
+              <SnippetEditor />
             </ProtectedRoute>
           }
         />
