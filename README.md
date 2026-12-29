@@ -1,4 +1,5 @@
 # Snippet Share
+![CI](https://github.com/NaredlaRasaliReddy3/snippet-share/actions/workflows/ci.yml/badge.svg)
 
 A REST API backend for saving and sharing code snippets. Users register, log in with JWT authentication, manage their own snippets, and share public snippets through a link.
 
