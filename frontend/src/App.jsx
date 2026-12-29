@@ -7,15 +7,7 @@ import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import SnippetEditor from "./pages/SnippetEditor.jsx";
 import VersionHistory from "./pages/VersionHistory.jsx";
-
-function Placeholder({ title }) {
-  return (
-    <div className="page-pad">
-      <h1>{title}</h1>
-      <p className="muted">Coming in the next step.</p>
-    </div>
-  );
-}
+import SharedSnippet from "./pages/SharedSnippet.jsx";
 
 export default function App() {
   return (
@@ -57,7 +49,19 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/s/:shareId" element={<Placeholder title="Shared Snippet" />} />
+        <Route path="/s/:shareId" element={<SharedSnippet />} />
+        <Route
+          path="*"
+          element={
+            <div className="share-page">
+              <div className="empty">
+                <div className="empty-icon">🧭</div>
+                <h2>Page not found</h2>
+                <p className="muted">That address doesn't exist.</p>
+              </div>
+            </div>
+          }
+        />
       </Routes>
     </>
   );
