@@ -6,6 +6,7 @@ import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import SnippetEditor from "./pages/SnippetEditor.jsx";
+import VersionHistory from "./pages/VersionHistory.jsx";
 
 function Placeholder({ title }) {
   return (
@@ -45,6 +46,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <SnippetEditor />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/snippets/:id/history"
+          element={
+            <ProtectedRoute>
+              <VersionHistory />
             </ProtectedRoute>
           }
         />

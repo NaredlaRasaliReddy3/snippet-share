@@ -180,9 +180,12 @@ export default function SnippetEditor() {
     <div className="editor-page">
       <div className="editor-head">
         <Link to="/dashboard" className="back-link">← Back to dashboard</Link>
-        <div className="editor-actions">
+                <div className="editor-actions">
           {!isNew && isPublic && !expired && (
             <button className="btn btn-light" onClick={copyLink}>🔗 Copy share link</button>
+          )}
+          {!isNew && (
+            <Link to={`/snippets/${id}/history`} className="btn btn-light">🕘 History</Link>
           )}
           <button className="btn btn-light" onClick={copyCode}>📋 Copy code</button>
           {!isNew && (
